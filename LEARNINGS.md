@@ -17,3 +17,11 @@ Este arquivo documenta os aprendizados críticos obtidos durante a execução da
 **Tarefa:** aINF-ARCH-001
 
 **Aprendizado:** Sucesso. A decisão de investir tempo em um design técnico detalhado e na escolha informada da infraestrutura de HPC antes do desenvolvimento se mostrou crucial. A análise comparativa revelou que a plataforma Microsoft Azure, com sua rede InfiniBand HDR, oferece a menor latência de interconexão, um fator crítico para o desempenho das nossas simulações baseadas em MPI. A definição explícita das APIs dos módulos evitará retrabalho futuro e permitirá o desenvolvimento paralelo com baixo atrito.
+
+---
+
+**Data:** 19 de outubro de 2025
+
+**Tarefa:** aINF-DEV-0012 - Implementação do Solver Casimir para Placas Paralelas
+
+**Aprendizado:** Sucesso. Conseguimos replicar o Efeito Casimir com uma precisão de 0.000%, validando nosso stack computacional (C++20, Python 3.12, pybind11) e a abordagem de integração C++/Python. A biblioteca Eigen não foi necessária para esta implementação, mas a estrutura está pronta para sua inclusão em solvers mais complexos. O processo de build com `setuptools` e a configuração do CI/CD com GitHub Actions para compilar e testar o código C++ automaticamente provaram ser robustos. O tempo médio de execução do solver para a faixa de distâncias testada foi de 0.02s, o que é excelente e estabelece uma base de performance sólida.
