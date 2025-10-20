@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <random>
+#include <utility>
 
 namespace qvse {
 
@@ -26,11 +27,12 @@ public:
 
     /**
      * @brief Runs the Monte Carlo simulation to determine the spontaneous emission rate.
+     * @param spectral_density The spectral energy density of the vacuum field.
      * @param num_cycles The total number of Monte Carlo trajectories to simulate.
      * @param dt The timestep for the numerical integration, in seconds.
      * @return The calculated Einstein A coefficient (s^-1).
      */
-    double run_simulation(int num_cycles, double dt);
+    double run_simulation(const std::vector<std::pair<double, double>>& spectral_density, int num_cycles, double dt);
 
 private:
     // Represents the state of the classical electron oscillator.
@@ -50,24 +52,29 @@ private:
 
     /**
      * @brief Executes a single simulation trajectory until the atom decays.
+     * @param spectral_density The spectral energy density of the vacuum field.
      * @param dt The integration timestep (s).
      * @return The lifetime of the excited state for this single trajectory (s).
      */
-    double single_trajectory(double dt);
+    double single_trajectory(const std::vector<std::pair<double, double>>& spectral_density, double dt);
 
     /**
      * @brief Calculates the total force on the electron at a given state.
      * @param state The current state of the atom (position, velocity).
+     * @param spectral_density The spectral energy density of the vacuum field.
      * @param dt The integration timestep, required for some force calculations.
      * @return The total force in Newtons.
      */
-    double calculate_total_force(const AtomState& state, double dt);
+    double calculate_total_force(const AtomState& state, const std::vector<std::pair<double, double>>& spectral_density, double dt);
 
     /**
      * @brief Calculates the stochastic force based on the vacuum field spectral density.
+     * @param spectral_density The spectral energy density of the vacuum field.
+     * @param dt The integration timestep.
+     * @param gamma The radiation damping coefficient.
      * @return A random force value for the current timestep.
      */
-    double get_stochastic_force(double dt);
+    double get_stochastic_force(const std::vector<std::pair<double, double>>& spectral_density, double dt, double gamma);
 };
 
 } // namespace qvse
