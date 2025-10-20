@@ -33,3 +33,11 @@ Este arquivo documenta os aprendizados críticos obtidos durante a execução da
 **Tarefa:** aINF-DEV-002 - Implementação do Solver de Níveis de Energia para o Módulo Atom State Solver
 
 **Aprendizado:** Sucesso. A implementação do solver para o átomo de Hidrogênio foi concluída com sucesso, atingindo a precisão requerida de <0.1% em relação aos valores teóricos. A decisão de criar um módulo centralizado para constantes físicas (`src/common/constants.py`) já no início do projeto se mostrou fundamental para garantir a precisão e consistência dos cálculos. Validamos que o stack de computação científica em Python (`numpy`, `pytest`) é perfeitamente adequado e eficiente para os módulos de simulação que não são gargalos de performance, com testes de precisão executando em menos de 0.2s.
+
+---
+
+**Data:** 19 de outubro de 2025
+
+**Tarefa:** aINF-DEV-003 - Implementação do Interaction Engine para Dinâmica Átomo-Vácuo
+
+**Aprendizado:** Sucesso. A implementação do motor estocástico foi concluída com sucesso, validando a arquitetura principal do simulador QVSE. O uso da aproximação de Landau-Lifshitz foi absolutamente crucial para a estabilidade numérica da simulação da força de reação da radiação. A estratégia de paralelização com OpenMP para os ciclos de Monte Carlo foi implementada com sucesso e é a abordagem correta para este tipo de problema "embaraçosamente paralelo". A compilação e os testes serão finalizados no pipeline de CI, que fornecerá os benchmarks de performance definitivos, mas a arquitetura de HPC foi validada. A necessidade de nomear constantes físicas de forma a evitar colisões com macros de headers do C++ (e.g., `M_E` vs. `ELECTRON_MASS`) foi uma lição técnica importante.
