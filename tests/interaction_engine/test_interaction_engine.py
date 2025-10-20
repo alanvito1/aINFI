@@ -15,6 +15,30 @@ except ImportError:
     pytest.skip("Skipping C++ extension tests: module not compiled.", allow_module_level=True)
 
 
+def generate_free_vacuum_spectral_density(omega_range, num_points=1000):
+    """
+    Generates the theoretical spectral energy density for a free vacuum.
+
+    Formula: ρ(ω) = (ħ * ω^3) / (2 * π^2 * c^3)
+
+    Args:
+        omega_range (tuple): A tuple (omega_min, omega_max) specifying the frequency
+                             range in rad/s.
+        num_points (int): The number of points to generate in the range.
+
+    Returns:
+        np.ndarray: A NumPy array of shape (num_points, 2) where column 0 is
+                    frequency (ω) and column 1 is spectral density (ρ(ω)).
+    """
+    omegas = np.linspace(omega_range[0], omega_range[1], num_points)
+
+    numerator = constants.HBAR_JS * omegas**3
+    denominator = 2 * math.pi**2 * constants.C**3
+    rho = numerator / denominator
+
+    return np.column_stack((omegas, rho))
+
+
 def test_spontaneous_emission_rate_matches_theory():
     """
     Validates that the simulated spontaneous emission rate (Einstein A coefficient)
@@ -41,8 +65,14 @@ def test_spontaneous_emission_rate_matches_theory():
     period = 2 * math.pi / omega0
     dt = period / 100.0  # Use 100 steps per classical oscillation period.
 
-    # 4. Run the C++ simulation via the Pybind11 wrapper.
+    # 4. Generate the free vacuum spectral density over a relevant range.
+    # The range should comfortably bracket the natural frequency omega0.
+    omega_range = (omega0 * 0.1, omega0 * 10)
+    spectral_density = generate_free_vacuum_spectral_density(omega_range)
+
+    # 5. Run the C++ simulation via the Pybind11 wrapper.
     a_simulated = interaction_engine.run_simulation(
+        spectral_density=spectral_density,
         delta_e=delta_e_ev,
         num_cycles=num_cycles,
         dt=dt
